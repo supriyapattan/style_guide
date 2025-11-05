@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
           } else if (snapshot.hasData && snapshot.data != null) {
             return MainPage(
               login: true,
-              email: "amithiremath35@gmail.com",
+              email: snapshot.data!.email!,
             ); // ✅ Pass user here
           } else {
             return MainPage(login: false);

@@ -39,7 +39,7 @@ class _MainPageState extends State<MainPage> {
   void handleLoginSuccess() {
     setState(() {
       isLoggedIn = true;
-      _selectedIndex = 4; // Optionally navigate to My Space after login
+      _selectedIndex = 3; // Optionally navigate to My Space after login
     });
   }
 
@@ -56,7 +56,7 @@ class _MainPageState extends State<MainPage> {
     final List<Widget> _pages = [
       HomePage(button: false),
 
-      ExplorePage(email: widget.email),
+      isLoggedIn ? ExplorePage(email: widget.email) : ExplorePage(email: ""),
       CultureHome(),
       // Show MySpacePage if logged in, otherwise LoginScreen
       isLoggedIn
